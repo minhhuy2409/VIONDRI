@@ -1,0 +1,1367 @@
+# Consolidated SWIFT Files
+# Generated: 2025-08-10T11:45:02.818434
+# Total files: 61
+================================================================================
+
+# FILE: VIONDRI/Components/ElementView.swift
+------------------------------------------------------------
+//
+//  ElementView.swift
+//  VIONDRI
+//
+//  Created by huy bin on 10/8/25.
+//
+
+// VIONDRI/Components/ElementView.swift
+import SwiftUI
+
+struct ElementView: View {
+    @Bindable var element: DraftElement
+    
+    // State để quản lý thao tác kéo thả
+    @GestureState private var dragOffset: CGSize = .zero
+    
+    var body: some View {
+        // Sử dụng ZStack để nội dung luôn ở giữa frame
+        ZStack {
+            // Hiển thị nội dung dựa trên loại element
+            switch element.elementType {
+            case .text:
+                Text(element.content)
+                    .font(.body)
+                    .padding()
+                    .multilineTextAlignment(.center)
+            case .sticker:
+                Image(systemName: element.content) // Tạm dùng SF Symbols cho sticker
+                    .font(.system(size: element.width * 0.8)) // Kích thước icon theo frame
+                    .foregroundColor(.primary)
+            }
+        }
+        .frame(width: element.width, height: element.height)
+        .background(
+            RoundedRectangle(cornerRadius: 10)
+                .fill(Color.white.opacity(0.8))
+                .shadow(radius: 5)
+        )
+        // Áp dụng vị trí và cử chỉ (gesture)
+        .position(x: element.positionX + dragOffset.width, y: element.positionY + dragOffset.height)
+        .gesture(
+            DragGesture()
+                .updating($dragOffset, body: { value, state, _ in
+                    state = value.translation
+                })
+                .onEnded { value in
+                    // Cập nhật vị trí cuối cùng vào model
+                    element.positionX += value.translation.width
+                    element.positionY += value.translation.height
+                }
+        )
+    }
+}
+
+#Preview {
+    // Tạo một element mẫu để preview
+    let sampleElement = DraftElement(
+        elementType: .text,
+        content: "Kéo tôi đi!",
+        position: CGPoint(x: 200, y: 300)
+    )
+    
+    // Canvas giả lập để thấy ElementView
+    return ZStack {
+        Color.gray.opacity(0.2).ignoresSafeArea()
+        ElementView(element: sampleElement)
+    }
+}
+
+
+================================================================================
+
+# FILE: VIONDRI/Components/EmojiSticker.swift
+------------------------------------------------------------
+//
+//  EmojiSticker.swift
+//  VIONDRI
+//
+//  Created by huy bin on 10/8/25.
+//
+
+import Foundation
+
+
+================================================================================
+
+# FILE: VIONDRI/Components/ProfileCard.swift
+------------------------------------------------------------
+//
+//  ProfileCard.swift
+//  VIONDRI
+//
+//  Created by huy bin on 10/8/25.
+//
+
+import Foundation
+
+
+================================================================================
+
+# FILE: VIONDRI/Components/StrategyCard.swift
+------------------------------------------------------------
+//
+//  StrategyCard.swift
+//  VIONDRI
+//
+//  Created by huy bin on 10/8/25.
+//
+
+import Foundation
+
+
+================================================================================
+
+# FILE: VIONDRI/Components/TaskCard.swift
+------------------------------------------------------------
+//
+//  TaskCard.swift
+//  VIONDRI
+//
+//  Created by huy bin on 10/8/25.
+//
+
+// VIONDRI/Components/TaskCard.swift
+import SwiftUI
+
+struct TaskCard: View {
+    @Bindable var task: Task
+    
+    var body: some View {
+        HStack(alignment: .top, spacing: 16) {
+            // Checkbox
+            Image(systemName: task.isCompleted ? "checkmark.circle.fill" : "circle")
+                .font(.title2)
+                .foregroundColor(task.isCompleted ? .green : priorityColor)
+                .onTapGesture {
+                    withAnimation {
+                        task.isCompleted.toggle()
+                    }
+                }
+            
+            // Nội dung task
+            VStack(alignment: .leading, spacing: 4) {
+                Text(task.title)
+                    .font(.headline)
+                    .strikethrough(task.isCompleted, color: .secondary)
+                
+                if !task.detail.isEmpty {
+                    Text(task.detail)
+                        .font(.subheadline)
+                        .foregroundColor(.secondary)
+                        .lineLimit(1)
+                }
+                
+                Text("Due: \(task.dueDate, style: .date)")
+                    .font(.caption)
+                    .foregroundColor(deadlineColor)
+            }
+            
+            Spacer()
+        }
+        .padding()
+        .background(Color(.systemGray6))
+        .cornerRadius(12)
+        .opacity(task.isCompleted ? 0.7 : 1.0)
+    }
+    
+    // Màu sắc dựa trên độ ưu tiên
+    private var priorityColor: Color {
+        switch task.priority {
+        case .high:
+            return .red
+        case .medium:
+            return .orange
+        case .low:
+            return .blue
+        }
+    }
+    
+    // Màu sắc cảnh báo deadline
+    private var deadlineColor: Color {
+        let remainingDays = Calendar.current.dateComponents([.day], from: Date(), to: task.dueDate).day ?? 0
+        if remainingDays < 1 {
+            return .red
+        } else if remainingDays < 3 {
+            return .orange
+        } else {
+            return .secondary
+        }
+    }
+}
+
+#Preview {
+    // Sử dụng dữ liệu mẫu để preview
+    TaskCard(task: TaskData.sampleTasks[0])
+        .padding()
+}
+
+
+================================================================================
+
+# FILE: VIONDRI/Components/ThemePreviewTile.swift
+------------------------------------------------------------
+//
+//  ThemePreviewTile.swift
+//  VIONDRI
+//
+//  Created by huy bin on 10/8/25.
+//
+
+// VIONDRI/Components/ThemePreviewTile.swift
+
+import SwiftUI
+
+struct ThemePreviewTile: View {
+    let theme: Theme
+    let isSelected: Bool
+    
+    var body: some View {
+        VStack(spacing: 8) {
+            ZStack {
+                // Hiển thị màu nền của theme
+                RoundedRectangle(cornerRadius: 12)
+                    .fill(theme.secondaryColor)
+                
+                // Hiển thị màu chính của theme
+                Circle()
+                    .fill(theme.primaryColor)
+                    .frame(width: 40, height: 40)
+                    .padding(10)
+            }
+            .frame(height: 100)
+            .overlay(
+                // GHI CHÚ: Hiển thị viền xanh nếu theme đang được chọn.
+                RoundedRectangle(cornerRadius: 12)
+                    .stroke(isSelected ? .blue : Color.clear, lineWidth: 3)
+            )
+            
+            Text(theme.name)
+                .font(.caption)
+                .fontWeight(.medium)
+        }
+    }
+}
+
+#Preview {
+    HStack {
+        ThemePreviewTile(theme: .forestTheme, isSelected: true)
+        ThemePreviewTile(theme: .oceanTheme, isSelected: false)
+    }
+    .padding()
+}
+
+
+================================================================================
+
+# FILE: VIONDRI/Components/ToolbarButton.swift
+------------------------------------------------------------
+//
+//  ToolbarButton.swift
+//  VIONDRI
+//
+//  Created by huy bin on 10/8/25.
+//
+
+import Foundation
+
+
+================================================================================
+
+# FILE: VIONDRI/Components/VinylDiscView.swift
+------------------------------------------------------------
+//
+//  VinylDiscView.swift
+//  VIONDRI
+//
+//  Created by huy bin on 10/8/25.
+//
+
+// VIONDRI/Components/VinylDiscView.swift (PHIÊN BẢN ĐÃ SỬA LỖI)
+
+import SwiftUI
+
+struct VinylDiscView: View {
+    @Binding var isPlaying: Bool
+    let albumArtName: String
+    
+    // GHI CHÚ: Sửa đổi ở đây. Thêm một state mới để giữ góc xoay cuối cùng.
+    @State private var currentRotationAngle: Double = 0.0
+    @State private var rotationAngle: Double = 0.0
+
+    var body: some View {
+        ZStack {
+            // ... (Phần ZStack giữ nguyên, không cần thay đổi)
+            Circle()
+                .fill(.black)
+                .shadow(color: .black.opacity(0.5), radius: 10, x: 0, y: 10)
+            
+            Circle()
+                .strokeBorder(.white.opacity(0.1), lineWidth: 1)
+                .padding(10)
+
+            Circle()
+                .fill(.gray.opacity(0.5))
+                .frame(width: 150, height: 150)
+            
+            Image(systemName: albumArtName)
+                .resizable()
+                .aspectRatio(contentMode: .fit)
+                .frame(width: 120, height: 120)
+                .foregroundColor(.white)
+                .clipShape(Circle())
+
+            Circle()
+                .fill(.black)
+                .frame(width: 20, height: 20)
+        }
+        .frame(width: 300, height: 300)
+        .rotationEffect(.degrees(rotationAngle))
+        .onChange(of: isPlaying) { _, newValue in
+            if newValue {
+                startRotation()
+            } else {
+                stopRotation()
+            }
+        }
+    }
+    
+    private func startRotation() {
+        // GHI CHÚ: Bắt đầu animation từ góc xoay hiện tại.
+        // Thêm 360 độ vào góc xoay hiện tại để nó tiếp tục quay tới.
+        let targetAngle = currentRotationAngle + 360
+        
+        // Dùng `withAnimation` để áp dụng hiệu ứng.
+        withAnimation(.linear(duration: 10).repeatForever(autoreverses: false)) {
+            rotationAngle = targetAngle
+        }
+    }
+    
+    private func stopRotation() {
+        // GHI CHÚ: Đây là cách sửa lỗi.
+        // 1. Tạo một animation tạm thời rất ngắn để "bắt" giá trị đang xoay.
+        // 2. Cập nhật góc xoay hiện tại và góc xoay chính về giá trị đó.
+        withAnimation(.easeOut(duration: 0.1)) {
+            // Gán lại giá trị của rotationAngle cho chính nó.
+            // Điều này có vẻ lạ, nhưng nó buộc SwiftUI phải đọc giá trị "presentation"
+            // (giá trị đang được hiển thị trên màn hình) của animation.
+            rotationAngle = rotationAngle
+        }
+        
+        // 3. Sau một khoảng thời gian rất ngắn, hủy animation.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
+            withAnimation(nil) {
+                // Hủy animation bằng cách gán lại giá trị mà không có .withAnimation
+                // `currentRotationAngle` sẽ lưu lại vị trí dừng.
+                currentRotationAngle = rotationAngle
+                rotationAngle = currentRotationAngle
+            }
+        }
+    }
+}
+
+
+#Preview {
+    struct PreviewWrapper: View {
+        @State private var playing = false // Bắt đầu với false để test
+        var body: some View {
+            ZStack {
+                LinearGradient(colors: [.purple.opacity(0.5), .black], startPoint: .top, endPoint: .bottom)
+                    .ignoresSafeArea()
+                
+                VStack(spacing: 40) {
+                    VinylDiscView(
+                        isPlaying: $playing,
+                        albumArtName: "moon.stars.fill"
+                    )
+                    
+                    Button(playing ? "Pause" : "Play") {
+                        playing.toggle()
+                    }
+                    .font(.title)
+                    .foregroundColor(.white)
+                    .padding()
+                    .background(Color.white.opacity(0.2))
+                    .clipShape(Capsule())
+                }
+            }
+        }
+    }
+    return PreviewWrapper()
+}
+
+
+================================================================================
+
+# FILE: VIONDRI/Data/FriendListData.swift
+------------------------------------------------------------
+//
+//  FriendListData.swift
+//  VIONDRI
+//
+//  Created by huy bin on 10/8/25.
+//
+
+import Foundation
+
+
+================================================================================
+
+# FILE: VIONDRI/Data/MusicSampleData.swift
+------------------------------------------------------------
+//
+//  MusicSampleData.swift
+//  VIONDRI
+//
+//  Created by huy bin on 10/8/25.
+//
+
+// VIONDRI/Data/MusicSampleData.swift
+
+import Foundation
+
+struct MusicSampleData {
+    
+    // GHI CHÚ: Tạo ra các bài hát mẫu.
+    // Tạm thời dùng tên SF Symbols cho albumArt để tiện lợi.
+    static let song1 = Song(title: "Lo-Fi Chill", artist: "Viondri Beats", albumArt: "moon.stars.fill")
+    static let song2 = Song(title: "Ambient Focus", artist: "Synth Waves", albumArt: "waveform.path.ecg")
+    static let song3 = Song(title: "Classical Mind", artist: "Piano Dreams", albumArt: "music.quarternote.3")
+    static let song4 = Song(title: "Nature Sounds", artist: "Forest Echo", albumArt: "leaf.fill")
+    
+    // GHI CHÚ: Tạo một playlist mẫu chứa các bài hát trên.
+    static let focusPlaylist = Playlist(
+        name: "Focus Zone",
+        description: "Your daily dose of concentration music.",
+        songs: [song1, song2, song3, song4]
+    )
+}
+
+
+================================================================================
+
+# FILE: VIONDRI/Data/StickerLibrary.swift
+------------------------------------------------------------
+//
+//  StickerLibrary.swift
+//  VIONDRI
+//
+//  Created by huy bin on 10/8/25.
+//
+
+import Foundation
+
+
+================================================================================
+
+# FILE: VIONDRI/Data/StrategyData.swift
+------------------------------------------------------------
+//
+//  StrategyData.swift
+//  VIONDRI
+//
+//  Created by huy bin on 10/8/25.
+//
+
+import Foundation
+
+
+================================================================================
+
+# FILE: VIONDRI/Data/TaskData.swift
+------------------------------------------------------------
+//
+//  TaskData.swift
+//  VIONDRI
+//
+//  Created by huy bin on 10/8/25.
+//
+
+// VIONDRI/Data/TaskData.swift
+import Foundation
+
+struct TaskData {
+    static let sampleTasks: [Task] = [
+        Task(title: "Thiết kế giao diện Planner", dueDate: Date().addingTimeInterval(86400 * 2), priority: .high),
+        Task(title: "Viết Model cho ứng dụng", dueDate: Date().addingTimeInterval(86400), priority: .high),
+        Task(title: "Nghiên cứu MusicKit API", dueDate: Date().addingTimeInterval(86400 * 4), priority: .medium),
+        Task(title: "Mua sách 'SwiftUI for Pro'", dueDate: Date().addingTimeInterval(86400 * 7), priority: .low)
+    ]
+}
+
+
+================================================================================
+
+# FILE: VIONDRI/Models/AppState.swift
+------------------------------------------------------------
+//
+//  AppState.swift
+//  VIONDRI
+//
+//  Created by huy bin on 10/8/25.
+//
+
+import Foundation
+
+
+================================================================================
+
+# FILE: VIONDRI/Models/DraftElement.swift
+------------------------------------------------------------
+//
+//  DraftElement.swift
+//  VIONDRI
+//
+//  Created by huy bin on 10/8/25.
+//
+
+// VIONDRI/Models/DraftElement.swift
+import Foundation
+import SwiftData
+import CoreGraphics // Để dùng CGPoint, CGSize
+
+@Model
+final class DraftElement: Identifiable {
+    @Attribute(.unique) var id: String
+    var creationDate: Date
+    
+    // Thuộc tính để xác định loại Element
+    var elementType: ElementType
+    var content: String // Nội dung: text, tên sticker, hoặc URL ảnh
+    
+    // Thuộc tính vị trí và kích thước
+    var positionX: Double
+    var positionY: Double
+    var width: Double
+    var height: Double
+    var rotation: Double = 0.0 // Góc xoay
+    var zIndex: Double = 0.0 // Để xếp lớp
+    
+    init(elementType: ElementType, content: String, position: CGPoint, size: CGSize = CGSize(width: 150, height: 50)) {
+        self.id = UUID().uuidString
+        self.creationDate = Date()
+        self.elementType = elementType
+        self.content = content
+        self.positionX = position.x
+        self.positionY = position.y
+        self.width = size.width
+        self.height = size.height
+    }
+}
+
+// Enum để phân loại các Element
+enum ElementType: String, Codable {
+    case text
+    case sticker
+    // case image (sẽ thêm sau)
+}
+
+
+================================================================================
+
+# FILE: VIONDRI/Models/Playlist.swift
+------------------------------------------------------------
+//
+//  Playlist.swift
+//  VIONDRI
+//
+//  Created by huy bin on 10/8/25.
+//
+
+import Foundation
+
+struct Playlist: Identifiable {
+    let id = UUID()
+    let name: String
+    let description: String
+    let songs: [Song]
+}
+
+
+================================================================================
+
+# FILE: VIONDRI/Models/Song.swift
+------------------------------------------------------------
+//
+//  Song.swift
+//  VIONDRI
+//
+//  Created by huy bin on 10/8/25.
+//
+
+// VIONDRI/Models/Song.swift
+
+import Foundation
+
+// GHI CHÚ: Đây là struct, không phải @Model, vì chúng ta sẽ dùng dữ liệu mẫu.
+// Chúng ta không lưu thông tin bài hát vào database của app.
+struct Song: Identifiable, Equatable {
+    let id = UUID()
+    let title: String
+    let artist: String
+    let albumArt: String // Sẽ dùng tên SF Symbol hoặc tên ảnh trong Assets
+}
+
+
+
+
+================================================================================
+
+# FILE: VIONDRI/Models/Strategy.swift
+------------------------------------------------------------
+//
+//  Strategy.swift
+//  VIONDRI
+//
+//  Created by huy bin on 10/8/25.
+//
+
+import Foundation
+
+
+================================================================================
+
+# FILE: VIONDRI/Models/Task.swift
+------------------------------------------------------------
+//
+//  Task.swift
+//  VIONDRI
+//
+//  Created by huy bin on 10/8/25.
+//
+
+// VIONDRI/Models/Task.swift
+import Foundation
+import SwiftData
+
+@Model
+final class Task: Identifiable {
+    @Attribute(.unique) var id: String
+    var title: String
+    var detail: String
+    var creationDate: Date
+    var dueDate: Date
+    var priority: Priority
+    var isCompleted: Bool
+    
+    // Thêm relationship nếu cần, ví dụ:
+    // var category: Category?
+
+    init(title: String, detail: String = "", dueDate: Date, priority: Priority = .medium) {
+        self.id = UUID().uuidString
+        self.title = title
+        self.detail = detail
+        self.creationDate = Date()
+        self.dueDate = dueDate
+        self.priority = priority
+        self.isCompleted = false
+    }
+}
+
+enum Priority: String, Codable, CaseIterable {
+    case low = "Low"
+    case medium = "Medium"
+    case high = "High"
+}
+
+
+================================================================================
+
+# FILE: VIONDRI/Models/Theme.swift
+------------------------------------------------------------
+//
+//  Theme.swift
+//  VIONDRI
+//
+//  Created by huy bin on 10/8/25.
+//
+
+// VIONDRI/Models/Theme.swift
+
+import SwiftUI
+
+// GHI CHÚ: Dùng struct vì Theme là một bộ giá trị không thay đổi.
+struct Theme: Identifiable, Equatable, Codable {
+    let id: String
+    let name: String
+    let primaryColor: Color // Màu chính của app
+    let secondaryColor: Color // Màu nền, màu phụ
+    
+    // GHI CHÚ: Để Codable có thể hoạt động với Color, chúng ta cần một bước trung gian.
+    // Chúng ta sẽ lưu màu dưới dạng dữ liệu RGB.
+    
+    // CodingKeys để ánh xạ tên thuộc tính với JSON
+    enum CodingKeys: String, CodingKey {
+        case id, name, primaryColor, secondaryColor
+    }
+
+    // Custom Encoder
+    func encode(to encoder: Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encode(id, forKey: .id)
+        try container.encode(name, forKey: .name)
+        
+        let primaryRGBA = primaryColor.rgba
+        try container.encode([primaryRGBA.red, primaryRGBA.green, primaryRGBA.blue, primaryRGBA.alpha], forKey: .primaryColor)
+        
+        let secondaryRGBA = secondaryColor.rgba
+        try container.encode([secondaryRGBA.red, secondaryRGBA.green, secondaryRGBA.blue, secondaryRGBA.alpha], forKey: .secondaryColor)
+    }
+
+    // Custom Initializer for Decoder
+    init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        id = try container.decode(String.self, forKey: .id)
+        name = try container.decode(String.self, forKey: .name)
+        
+        let primaryRGBA = try container.decode([CGFloat].self, forKey: .primaryColor)
+        primaryColor = Color(.sRGB, red: primaryRGBA[0], green: primaryRGBA[1], blue: primaryRGBA[2], opacity: primaryRGBA[3])
+        
+        let secondaryRGBA = try container.decode([CGFloat].self, forKey: .secondaryColor)
+        secondaryColor = Color(.sRGB, red: secondaryRGBA[0], green: secondaryRGBA[1], blue: secondaryRGBA[2], opacity: secondaryRGBA[3])
+    }
+    
+    // Normal initializer
+    init(id: String, name: String, primaryColor: Color, secondaryColor: Color) {
+        self.id = id
+        self.name = name
+        self.primaryColor = primaryColor
+        self.secondaryColor = secondaryColor
+    }
+}
+
+// GHI CHÚ: Một extension nhỏ để giúp việc chuyển đổi Color sang RGBA dễ dàng hơn.
+// Tạo một file mới: `Helpers/Extensions.swift` và thêm code này vào.
+// Nếu đã có file, chỉ cần thêm extension này vào.
+extension Color {
+    var rgba: (red: CGFloat, green: CGFloat, blue: CGFloat, alpha: CGFloat) {
+        var red: CGFloat = 0
+        var green: CGFloat = 0
+        var blue: CGFloat = 0
+        var alpha: CGFloat = 0
+        UIColor(self).getRed(&red, green: &green, blue: &blue, alpha: &alpha)
+        return (red, green, blue, alpha)
+    }
+}
+
+// GHI CHÚ: Danh sách các theme có sẵn.
+extension Theme {
+    static let defaultTheme = Theme(id: "default", name: "Default", primaryColor: .purple, secondaryColor: Color(.systemGray6))
+    static let forestTheme = Theme(id: "forest", name: "Forest", primaryColor: .green, secondaryColor: Color(red: 0.9, green: 1.0, blue: 0.9))
+    static let oceanTheme = Theme(id: "ocean", name: "Ocean", primaryColor: .blue, secondaryColor: Color(red: 0.9, green: 0.95, blue: 1.0))
+    static let sunsetTheme = Theme(id: "sunset", name: "Sunset", primaryColor: .orange, secondaryColor: Color(red: 1.0, green: 0.9, blue: 0.85))
+    
+    static let allThemes: [Theme] = [defaultTheme, forestTheme, oceanTheme, sunsetTheme]
+}
+
+
+================================================================================
+
+# FILE: VIONDRI/Models/User.swift
+------------------------------------------------------------
+//
+//  User.swift
+//  VIONDRI
+//
+//  Created by huy bin on 10/8/25.
+//
+
+import Foundation
+
+
+================================================================================
+
+# FILE: VIONDRI/State&Manager/MusicManager.swift
+------------------------------------------------------------
+//
+//  MusicManager.swift
+//  VIONDRI
+//
+//  Created by huy bin on 10/8/25.
+//
+
+import Foundation
+
+
+================================================================================
+
+# FILE: VIONDRI/State&Manager/NotificationManager.swift
+------------------------------------------------------------
+//
+//  NotificationManager.swift
+//  VIONDRI
+//
+//  Created by huy bin on 10/8/25.
+//
+
+import Foundation
+
+
+================================================================================
+
+# FILE: VIONDRI/State&Manager/ThemeManager.swift
+------------------------------------------------------------
+// VIONDRI/State & Managers/ThemeManager.swift (PHIÊN BẢN CHÍNH XÁC)
+
+import SwiftUI
+
+@Observable
+class ThemeManager {
+    
+    // GHI CHÚ: Đây là biến LƯU TRỮ DUY NHẤT.
+    // Nó là nguồn dữ liệu thật, được @AppStorage quản lý và được @ObservationIgnored bỏ qua.
+    @ObservationIgnored
+    @AppStorage("selectedThemeID") private var themeID: String = Theme.defaultTheme.id
+    
+    // GHI CHÚ: Đây là một COMPUTED PROPERTY (thuộc tính được tính toán).
+    // Nó không lưu trữ giá trị riêng mà chỉ đọc và ghi vào `themeID`.
+    // Đây là "cổng giao tiếp" mà các View sẽ sử dụng.
+    var selectedThemeID: String {
+        get {
+            // Khi View muốn đọc, trả về giá trị từ AppStorage.
+            return themeID
+        }
+        set {
+            // Khi View muốn ghi (thay đổi theme), cập nhật giá trị vào AppStorage.
+            // Vì `themeID` thay đổi, @Observable sẽ tự động thông báo cho UI.
+            themeID = newValue
+        }
+    }
+    
+    // Thuộc tính này không đổi, nó đọc giá trị từ `selectedThemeID`.
+    var currentTheme: Theme {
+        Theme.allThemes.first { $0.id == selectedThemeID } ?? .defaultTheme
+    }
+
+    // Hàm này không đổi, nó ghi giá trị vào `selectedThemeID`.
+    func applyTheme(_ theme: Theme) {
+        selectedThemeID = theme.id
+    }
+    
+    // GHI CHÚ: KHÔNG CẦN HÀM init() NỮA!
+    // Việc khởi tạo đã được @AppStorage tự động xử lý.
+}
+
+
+================================================================================
+
+# FILE: VIONDRI/Views/DraftboardView.swift
+------------------------------------------------------------
+//
+//  DraftboardView.swift
+//  VIONDRI
+//
+//  Created by huy bin on 10/8/25.
+//
+
+// VIONDRI/Views/DraftboardView.swift
+import SwiftUI
+import SwiftData
+
+struct DraftboardView: View {
+    @Environment(\.modelContext) private var modelContext
+    @Query(sort: \DraftElement.creationDate) private var elements: [DraftElement]
+    
+    var body: some View {
+        NavigationStack {
+            // ZStack hoạt động như một canvas
+            ZStack {
+                // Background cho canvas
+                Color(.systemGray5).ignoresSafeArea()
+                
+                // Hiển thị tất cả các element
+                ForEach(elements) { element in
+                    ElementView(element: element)
+                }
+                
+                if elements.isEmpty {
+                    ContentUnavailableView(
+                        "Bảng nháp trống",
+                        systemImage: "sparkles",
+                        description: Text("Nhấn '+' để thêm ý tưởng đầu tiên của bạn.")
+                    )
+                }
+            }
+            .navigationTitle("Draftboard")
+            .toolbar {
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    Menu {
+                        Button(action: addTextElement) {
+                            Label("Thêm văn bản", systemImage: "text.bubble")
+                        }
+                        Button(action: addStickerElement) {
+                            Label("Thêm sticker", systemImage: "face.smiling")
+                        }
+                    } label: {
+                        Image(systemName: "plus.circle.fill")
+                            .font(.title2)
+                    }
+                }
+            }
+        }
+    }
+    
+    // Vị trí ngẫu nhiên để các element mới không bị đè lên nhau
+    private func randomPosition() -> CGPoint {
+        let screenWidth = UIScreen.main.bounds.width
+        let screenHeight = UIScreen.main.bounds.height
+        
+        let x = Double.random(in: 100...(screenWidth - 100))
+        let y = Double.random(in: 200...(screenHeight - 300))
+        return CGPoint(x: x, y: y)
+    }
+    
+    private func addTextElement() {
+        withAnimation {
+            let newElement = DraftElement(
+                elementType: .text,
+                content: "Ý tưởng mới...",
+                position: randomPosition(),
+                size: CGSize(width: 200, height: 80)
+            )
+            modelContext.insert(newElement)
+        }
+    }
+    
+    private func addStickerElement() {
+        withAnimation {
+            // Chọn một icon ngẫu nhiên từ SF Symbols để làm sticker
+            let stickers = ["star.fill", "heart.fill", "lightbulb.fill", "flame.fill"]
+            let randomSticker = stickers.randomElement() ?? "sparkle"
+            
+            let newElement = DraftElement(
+                elementType: .sticker,
+                content: randomSticker,
+                position: randomPosition(),
+                size: CGSize(width: 80, height: 80)
+            )
+            modelContext.insert(newElement)
+        }
+    }
+}
+
+#Preview {
+    let config = ModelConfiguration(isStoredInMemoryOnly: true)
+    let container = try! ModelContainer(for: DraftElement.self, configurations: config)
+    
+    return DraftboardView()
+        .modelContainer(container)
+}
+
+
+================================================================================
+
+# FILE: VIONDRI/Views/MusicView.swift
+------------------------------------------------------------
+//
+//  MusicView.swift
+//  VIONDRI
+//
+//  Created by huy bin on 10/8/25.
+//
+
+// VIONDRI/Views/MusicView.swift
+
+import SwiftUI
+
+struct MusicView: View {
+    // GHI CHÚ: State để quản lý playlist và bài hát hiện tại.
+    @State private var playlist = MusicSampleData.focusPlaylist
+    @State private var currentSong: Song
+    @State private var isPlaying: Bool = false
+    
+    // Khởi tạo view với bài hát đầu tiên trong playlist
+    init() {
+        _currentSong = State(initialValue: MusicSampleData.focusPlaylist.songs.first!)
+    }
+    
+    var body: some View {
+        ZStack {
+            // Background gradient cho "chill"
+            LinearGradient(colors: [.purple.opacity(0.6), .black], startPoint: .top, endPoint: .bottom)
+                .ignoresSafeArea()
+            
+            VStack(spacing: 40) {
+                Spacer()
+                
+                // Component đĩa vinyl
+                VinylDiscView(isPlaying: $isPlaying, albumArtName: currentSong.albumArt)
+                
+                // Thông tin bài hát
+                VStack(spacing: 8) {
+                    Text(currentSong.title)
+                        .font(.largeTitle)
+                        .fontWeight(.bold)
+                        .foregroundColor(.white)
+                    
+                    Text(currentSong.artist)
+                        .font(.title3)
+                        .foregroundColor(.gray)
+                }
+                
+                // Các nút điều khiển
+                HStack(spacing: 50) {
+                    Button(action: previousSong) {
+                        Image(systemName: "backward.fill")
+                    }
+                    
+                    Button(action: { isPlaying.toggle() }) {
+                        Image(systemName: isPlaying ? "pause.fill" : "play.fill")
+                            .font(.system(size: 60)) // Nút Play/Pause to hơn
+                    }
+                    
+                    Button(action: nextSong) {
+                        Image(systemName: "forward.fill")
+                    }
+                }
+                .font(.system(size: 40))
+                .foregroundColor(.white)
+                
+                Spacer()
+                Spacer()
+            }
+            .padding()
+        }
+    }
+    
+    // GHI CHÚ: Logic để chuyển bài hát (hiện tại chỉ là chọn ngẫu nhiên)
+    private func nextSong() {
+        currentSong = playlist.songs.randomElement() ?? MusicSampleData.song1
+    }
+    
+    private func previousSong() {
+        currentSong = playlist.songs.randomElement() ?? MusicSampleData.song1
+    }
+}
+
+#Preview {
+    MusicView()
+}
+
+
+================================================================================
+
+# FILE: VIONDRI/Views/PlannerView.swift
+------------------------------------------------------------
+//
+//  PlannerView.swift
+//  VIONDRI
+//
+//  Created by huy bin on 10/8/25.
+//
+
+// VIONDRI/Views/PlannerView.swift
+import SwiftUI
+import SwiftData
+
+struct PlannerView: View {
+    // 1. Môi trường để truy cập database
+    @Environment(\.modelContext) private var modelContext
+    
+    // 2. Truy vấn tất cả các Task, sắp xếp theo ngày hết hạn
+    @Query(sort: \Task.dueDate) private var tasks: [Task]
+    
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                LazyVStack(spacing: 16) {
+                    if tasks.isEmpty {
+                        ContentUnavailableView(
+                            "Không có công việc nào",
+                            systemImage: "checklist.unchecked",
+                            description: Text("Nhấn nút '+' để thêm công việc mới.")
+                        )
+                        .padding(.top, 100)
+                    } else {
+                        ForEach(tasks) { task in
+                            TaskCard(task: task)
+                        }
+                    }
+                }
+                .padding()
+            }
+            .navigationTitle("Planner")
+            .toolbar {
+                // Nút để thêm task mới
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    Button(action: addTask) {
+                        Image(systemName: "plus")
+                    }
+                }
+            }
+        }
+    }
+    
+    // Hàm để thêm một task mẫu
+    private func addTask() {
+        withAnimation {
+            let newTask = Task(
+                title: "Công việc mới",
+                dueDate: Date().addingTimeInterval(86400 * 3), // Hết hạn sau 3 ngày
+                priority: .medium
+            )
+            modelContext.insert(newTask)
+        }
+    }
+}
+
+#Preview {
+    // Để preview hoạt động, chúng ta cần cung cấp một model container giả
+    let config = ModelConfiguration(isStoredInMemoryOnly: true)
+    let container = try! ModelContainer(for: Task.self, configurations: config)
+
+    // Thêm dữ liệu mẫu vào container
+    for task in TaskData.sampleTasks {
+        container.mainContext.insert(task)
+    }
+
+    return PlannerView()
+        .modelContainer(container)
+}
+
+
+================================================================================
+
+# FILE: VIONDRI/Views/ProfileView.swift
+------------------------------------------------------------
+//
+//  ProfileView.swift
+//  VIONDRI
+//
+//  Created by huy bin on 10/8/25.
+//
+
+// VIONDRI/Views/ProfileView.swift
+
+import SwiftUI
+
+struct ProfileView: View {
+    // GHI CHÚ: Lấy ThemeManager từ môi trường của app.
+    @Environment(ThemeManager.self) private var themeManager
+    
+    private let columns: [GridItem] = [
+        GridItem(.flexible(), spacing: 16),
+        GridItem(.flexible(), spacing: 16)
+    ]
+    
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 24) {
+                    // Phần Profile Card (sẽ làm sau)
+                    VStack(alignment: .leading) {
+                        Text("Xin chào, Viondri User!")
+                            .font(.largeTitle)
+                            .fontWeight(.bold)
+                        Text("Hãy làm ngày hôm nay thật hiệu quả nhé.")
+                            .foregroundColor(.secondary)
+                    }
+                    
+                    // Phần cài đặt Theme
+                    VStack(alignment: .leading, spacing: 16) {
+                        Text("Chọn Theme")
+                            .font(.title2)
+                            .fontWeight(.semibold)
+                        
+                        LazyVGrid(columns: columns, spacing: 16) {
+                            ForEach(Theme.allThemes) { theme in
+                                ThemePreviewTile(
+                                    theme: theme,
+                                    isSelected: theme.id == themeManager.currentTheme.id
+                                )
+                                .onTapGesture {
+                                    // GHI CHÚ: Gọi hàm để áp dụng theme mới.
+                                    themeManager.applyTheme(theme)
+                                }
+                            }
+                        }
+                    }
+                    
+                    // Các mục khác như Thống kê, Cài đặt...
+                    // (Sẽ dùng NavigationLink sau)
+                }
+                .padding()
+            }
+            .navigationTitle("Profile")
+            // GHI CHÚ: Màu nền của view này cũng sẽ thay đổi theo theme.
+            .background(themeManager.currentTheme.secondaryColor.ignoresSafeArea())
+        }
+        // GHI CHÚ: Màu nhấn (accent color) của NavigationStack sẽ thay đổi theo theme.
+        .tint(themeManager.currentTheme.primaryColor)
+    }
+}
+
+#Preview {
+    ProfileView()
+        // GHI CHÚ: Cần cung cấp ThemeManager cho preview.
+        .environment(ThemeManager()) 
+}
+
+
+================================================================================
+
+# FILE: VIONDRI/Views/Subviews/PlaylistDetailView.swift
+------------------------------------------------------------
+//
+//  PlaylistDetailView.swift
+//  VIONDRI
+//
+//  Created by huy bin on 10/8/25.
+//
+
+import Foundation
+
+
+================================================================================
+
+# FILE: VIONDRI/Views/Subviews/SettingsView.swift
+------------------------------------------------------------
+//
+//  SettingsView.swift
+//  VIONDRI
+//
+//  Created by huy bin on 10/8/25.
+//
+
+import Foundation
+
+
+================================================================================
+
+# FILE: VIONDRI/Views/Subviews/StatisticsView.swift
+------------------------------------------------------------
+//
+//  StatisticsView.swift
+//  VIONDRI
+//
+//  Created by huy bin on 10/8/25.
+//
+
+import Foundation
+
+
+================================================================================
+
+# FILE: VIONDRI/Views/Subviews/TaskDetailView.swift
+------------------------------------------------------------
+//
+//  TaskDetailView.swift
+//  VIONDRI
+//
+//  Created by huy bin on 10/8/25.
+//
+
+import Foundation
+
+
+================================================================================
+
+# FILE: VIONDRI/core/MainTabView.swift
+------------------------------------------------------------
+//
+//  ContentView.swift
+//  VIONDRI
+//
+//  Created by huy bin on 10/8/25.
+//
+
+// VIONDRI/App Core/MainTabView.swift (CẬP NHẬT CUỐI CÙNG)
+
+import SwiftUI
+import SwiftData
+
+struct MainTabView: View {
+    // GHI CHÚ: Lấy ThemeManager từ môi trường để áp dụng theme cho TabView.
+    @Environment(ThemeManager.self) private var themeManager
+    
+    var body: some View {
+        TabView {
+            PlannerView()
+                .tabItem { Label("Planner", systemImage: "calendar.day.timeline.left") }
+                .tag(0)
+
+            DraftboardView()
+                .tabItem { Label("Draftboard", systemImage: "scribble.variable") }
+                .tag(1)
+
+            MusicView()
+                .tabItem { Label("Music", systemImage: "music.note") }
+                .tag(2)
+
+            // GHI CHÚ: THAY ĐỔI Ở ĐÂY
+            // Tích hợp ProfileView thật.
+            ProfileView()
+                .tabItem { Label("Profile", systemImage: "person.crop.circle") }
+                .tag(3)
+        }
+        // GHI CHÚ: Màu nhấn của toàn bộ TabView giờ sẽ được điều khiển bởi ThemeManager.
+        .tint(themeManager.currentTheme.primaryColor)
+    }
+}
+
+#Preview {
+    let config = ModelConfiguration(isStoredInMemoryOnly: true)
+    let container = try! ModelContainer(for: Task.self, DraftElement.self, configurations: config)
+    
+    return MainTabView()
+        .modelContainer(container)
+        // GHI CHÚ: Cần cung cấp ThemeManager cho preview của MainTabView.
+        .environment(ThemeManager())
+}
+
+
+================================================================================
+
+# FILE: VIONDRI/core/VIONDRIApp.swift
+------------------------------------------------------------
+//
+//  VIONDRIApp.swift
+//  VIONDRI
+//
+//  Created by huy bin on 10/8/25.
+//
+
+// VIONDRI/App Core/ViondriApp.swift
+import SwiftUI
+import SwiftData
+
+@main
+struct VIONDRIApp: App {
+    // GHI CHÚ: Tạo một instance của ThemeManager.
+    // Dùng @State để đảm bảo nó tồn tại trong suốt vòng đời của app.
+    @State private var themeManager = ThemeManager()
+    
+    var sharedModelContainer: ModelContainer = {
+        let schema = Schema([
+            Task.self,
+            DraftElement.self
+        ])
+        let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
+
+        do {
+            return try ModelContainer(for: schema, configurations: [modelConfiguration])
+        } catch {
+            fatalError("Could not create ModelContainer: \(error)")
+        }
+    }()
+
+    var body: some Scene {
+        WindowGroup {
+            MainTabView()
+                // GHI CHÚ: "Tiêm" ThemeManager vào môi trường SwiftUI.
+                // Mọi view con bây giờ đều có thể truy cập nó bằng @Environment.
+                .environment(themeManager)
+        }
+        .modelContainer(sharedModelContainer)
+    }
+}
+
+
+================================================================================

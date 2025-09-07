@@ -1,0 +1,95 @@
+# Project Structure - VIONDRI
+# Generated: 2025-08-10T11:45:02.827553
+================================================================================
+
+VIONDRI/
+├── VIONDRI/
+│   ├── Assets.xcassets/
+│   │   ├── AccentColor.colorset/
+│   │   │   └── Contents.json 🔧
+│   │   ├── AppIcon.appiconset/
+│   │   │   └── Contents.json 🔧
+│   │   └── Contents.json 🔧
+│   ├── Components/
+│   │   ├── ElementView.swift 🐦
+│   │   ├── EmojiSticker.swift 🐦
+│   │   ├── ProfileCard.swift 🐦
+│   │   ├── StrategyCard.swift 🐦
+│   │   ├── TaskCard.swift 🐦
+│   │   ├── ThemePreviewTile.swift 🐦
+│   │   ├── ToolbarButton.swift 🐦
+│   │   └── VinylDiscView.swift 🐦
+│   ├── core/
+│   │   ├── MainTabView.swift 🐦
+│   │   └── VIONDRIApp.swift 🐦
+│   ├── Data/
+│   │   ├── FriendListData.swift 🐦
+│   │   ├── MusicSampleData.swift 🐦
+│   │   ├── StickerLibrary.swift 🐦
+│   │   ├── StrategyData.swift 🐦
+│   │   └── TaskData.swift 🐦
+│   ├── Models/
+│   │   ├── AppState.swift 🐦
+│   │   ├── DraftElement.swift 🐦
+│   │   ├── Playlist.swift 🐦
+│   │   ├── Song.swift 🐦
+│   │   ├── Strategy.swift 🐦
+│   │   ├── Task.swift 🐦
+│   │   ├── Theme.swift 🐦
+│   │   └── User.swift 🐦
+│   ├── State&Manager/
+│   │   ├── MusicManager.swift 🐦
+│   │   ├── NotificationManager.swift 🐦
+│   │   └── ThemeManager.swift 🐦
+│   ├── Views/
+│   │   ├── Subviews/
+│   │   │   ├── PlaylistDetailView.swift 🐦
+│   │   │   ├── SettingsView.swift 🐦
+│   │   │   ├── StatisticsView.swift 🐦
+│   │   │   └── TaskDetailView.swift 🐦
+│   │   ├── DraftboardView.swift 🐦
+│   │   ├── MusicView.swift 🐦
+│   │   ├── PlannerView.swift 🐦
+│   │   └── ProfileView.swift 🐦
+│   ├── AppState.swift 🐦
+│   ├── DraftboardView.swift 🐦
+│   ├── DraftElement.swift 🐦
+│   ├── EmojiSticker.swift 🐦
+│   ├── FriendListData.swift 🐦
+│   ├── MusicManager.swift 🐦
+│   ├── MusicSampleData.swift 🐦
+│   ├── MusicView.swift 🐦
+│   ├── NotificationManager.swift 🐦
+│   ├── PlannerView.swift 🐦
+│   ├── Playlist.swift 🐦
+│   ├── ProfileCard.swift 🐦
+│   ├── ProfileView.swift 🐦
+│   ├── Song.swift 🐦
+│   ├── StickerLibrary.swift 🐦
+│   ├── Strategy.swift 🐦
+│   ├── StrategyCard.swift 🐦
+│   ├── StrategyData.swift 🐦
+│   ├── Task.swift 🐦
+│   ├── TaskCard.swift 🐦
+│   ├── TaskData.swift 🐦
+│   ├── Theme.swift 🐦
+│   ├── ThemeManager.swift 🐦
+│   ├── ThemePreviewTile.swift 🐦
+│   ├── ToolbarButton.swift 🐦
+│   ├── User.swift 🐦
+│   └── VinylDiscView.swift 🐦
+└── VIONDRI.xcodeproj/
+    ├── project.xcworkspace/
+    │   └── contents.xcworkspacedata 📄
+    └── project.pbxproj 📄
+
+================================================================================
+# STATISTICS
+================================================================================
+Total tracked files (respecting ignores): 66
+Total size: 46.34 KB
+
+Files by type:
+  🔧 Config: 3 files (4.5%)
+  📄 Other: 2 files (3.0%)
+  🐦 Swift: 61 files (92.4%)

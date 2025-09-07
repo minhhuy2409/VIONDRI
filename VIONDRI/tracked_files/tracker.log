@@ -1,0 +1,33 @@
+2025-08-10 11:45:02,767 - INFO - Performing initial scan of the project...
+2025-08-10 11:45:02,818 - INFO - Tạo file tổng hợp: /Users/minhhuy/Desktop/VIONDRI/tracked_files/other_files.txt (2 files)
+2025-08-10 11:45:02,826 - INFO - Tạo file tổng hợp: /Users/minhhuy/Desktop/VIONDRI/tracked_files/swift_files.txt (61 files)
+2025-08-10 11:45:02,827 - INFO - Tạo file tổng hợp: /Users/minhhuy/Desktop/VIONDRI/tracked_files/config_files.txt (3 files)
+2025-08-10 11:45:02,854 - INFO - Tạo file cấu trúc dự án: /Users/minhhuy/Desktop/VIONDRI/tracked_files/project_structure.txt
+2025-08-10 11:45:02,867 - WARNING - Không thể hash file /Users/minhhuy/Desktop/VIONDRI/VIONDRI/AppState.swift: [Errno 2] No such file or directory: '/Users/minhhuy/Desktop/VIONDRI/VIONDRI/AppState.swift'
+2025-08-10 11:45:02,868 - WARNING - Không thể hash file /Users/minhhuy/Desktop/VIONDRI/VIONDRI/DraftElement.swift: [Errno 2] No such file or directory: '/Users/minhhuy/Desktop/VIONDRI/VIONDRI/DraftElement.swift'
+2025-08-10 11:45:02,868 - WARNING - Không thể hash file /Users/minhhuy/Desktop/VIONDRI/VIONDRI/DraftboardView.swift: [Errno 2] No such file or directory: '/Users/minhhuy/Desktop/VIONDRI/VIONDRI/DraftboardView.swift'
+2025-08-10 11:45:02,868 - WARNING - Không thể hash file /Users/minhhuy/Desktop/VIONDRI/VIONDRI/EmojiSticker.swift: [Errno 2] No such file or directory: '/Users/minhhuy/Desktop/VIONDRI/VIONDRI/EmojiSticker.swift'
+2025-08-10 11:45:02,868 - WARNING - Không thể hash file /Users/minhhuy/Desktop/VIONDRI/VIONDRI/FriendListData.swift: [Errno 2] No such file or directory: '/Users/minhhuy/Desktop/VIONDRI/VIONDRI/FriendListData.swift'
+2025-08-10 11:45:02,869 - WARNING - Không thể hash file /Users/minhhuy/Desktop/VIONDRI/VIONDRI/MusicManager.swift: [Errno 2] No such file or directory: '/Users/minhhuy/Desktop/VIONDRI/VIONDRI/MusicManager.swift'
+2025-08-10 11:45:02,869 - WARNING - Không thể hash file /Users/minhhuy/Desktop/VIONDRI/VIONDRI/MusicSampleData.swift: [Errno 2] No such file or directory: '/Users/minhhuy/Desktop/VIONDRI/VIONDRI/MusicSampleData.swift'
+2025-08-10 11:45:02,869 - WARNING - Không thể hash file /Users/minhhuy/Desktop/VIONDRI/VIONDRI/MusicView.swift: [Errno 2] No such file or directory: '/Users/minhhuy/Desktop/VIONDRI/VIONDRI/MusicView.swift'
+2025-08-10 11:45:02,869 - WARNING - Không thể hash file /Users/minhhuy/Desktop/VIONDRI/VIONDRI/NotificationManager.swift: [Errno 2] No such file or directory: '/Users/minhhuy/Desktop/VIONDRI/VIONDRI/NotificationManager.swift'
+2025-08-10 11:45:02,869 - WARNING - Không thể hash file /Users/minhhuy/Desktop/VIONDRI/VIONDRI/PlannerView.swift: [Errno 2] No such file or directory: '/Users/minhhuy/Desktop/VIONDRI/VIONDRI/PlannerView.swift'
+2025-08-10 11:45:02,869 - WARNING - Không thể hash file /Users/minhhuy/Desktop/VIONDRI/VIONDRI/Playlist.swift: [Errno 2] No such file or directory: '/Users/minhhuy/Desktop/VIONDRI/VIONDRI/Playlist.swift'
+2025-08-10 11:45:02,869 - WARNING - Không thể hash file /Users/minhhuy/Desktop/VIONDRI/VIONDRI/ProfileCard.swift: [Errno 2] No such file or directory: '/Users/minhhuy/Desktop/VIONDRI/VIONDRI/ProfileCard.swift'
+2025-08-10 11:45:02,869 - WARNING - Không thể hash file /Users/minhhuy/Desktop/VIONDRI/VIONDRI/ProfileView.swift: [Errno 2] No such file or directory: '/Users/minhhuy/Desktop/VIONDRI/VIONDRI/ProfileView.swift'
+2025-08-10 11:45:02,869 - WARNING - Không thể hash file /Users/minhhuy/Desktop/VIONDRI/VIONDRI/Song.swift: [Errno 2] No such file or directory: '/Users/minhhuy/Desktop/VIONDRI/VIONDRI/Song.swift'
+2025-08-10 11:45:02,869 - WARNING - Không thể hash file /Users/minhhuy/Desktop/VIONDRI/VIONDRI/StickerLibrary.swift: [Errno 2] No such file or directory: '/Users/minhhuy/Desktop/VIONDRI/VIONDRI/StickerLibrary.swift'
+2025-08-10 11:45:02,869 - WARNING - Không thể hash file /Users/minhhuy/Desktop/VIONDRI/VIONDRI/Strategy.swift: [Errno 2] No such file or directory: '/Users/minhhuy/Desktop/VIONDRI/VIONDRI/Strategy.swift'
+2025-08-10 11:45:02,869 - WARNING - Không thể hash file /Users/minhhuy/Desktop/VIONDRI/VIONDRI/StrategyCard.swift: [Errno 2] No such file or directory: '/Users/minhhuy/Desktop/VIONDRI/VIONDRI/StrategyCard.swift'
+2025-08-10 11:45:02,869 - WARNING - Không thể hash file /Users/minhhuy/Desktop/VIONDRI/VIONDRI/StrategyData.swift: [Errno 2] No such file or directory: '/Users/minhhuy/Desktop/VIONDRI/VIONDRI/StrategyData.swift'
+2025-08-10 11:45:02,869 - WARNING - Không thể hash file /Users/minhhuy/Desktop/VIONDRI/VIONDRI/Task.swift: [Errno 2] No such file or directory: '/Users/minhhuy/Desktop/VIONDRI/VIONDRI/Task.swift'
+2025-08-10 11:45:02,869 - WARNING - Không thể hash file /Users/minhhuy/Desktop/VIONDRI/VIONDRI/TaskCard.swift: [Errno 2] No such file or directory: '/Users/minhhuy/Desktop/VIONDRI/VIONDRI/TaskCard.swift'
+2025-08-10 11:45:02,869 - WARNING - Không thể hash file /Users/minhhuy/Desktop/VIONDRI/VIONDRI/TaskData.swift: [Errno 2] No such file or directory: '/Users/minhhuy/Desktop/VIONDRI/VIONDRI/TaskData.swift'
+2025-08-10 11:45:02,869 - WARNING - Không thể hash file /Users/minhhuy/Desktop/VIONDRI/VIONDRI/Theme.swift: [Errno 2] No such file or directory: '/Users/minhhuy/Desktop/VIONDRI/VIONDRI/Theme.swift'
+2025-08-10 11:45:02,869 - WARNING - Không thể hash file /Users/minhhuy/Desktop/VIONDRI/VIONDRI/ThemeManager.swift: [Errno 2] No such file or directory: '/Users/minhhuy/Desktop/VIONDRI/VIONDRI/ThemeManager.swift'
+2025-08-10 11:45:02,869 - WARNING - Không thể hash file /Users/minhhuy/Desktop/VIONDRI/VIONDRI/ThemePreviewTile.swift: [Errno 2] No such file or directory: '/Users/minhhuy/Desktop/VIONDRI/VIONDRI/ThemePreviewTile.swift'
+2025-08-10 11:45:02,869 - WARNING - Không thể hash file /Users/minhhuy/Desktop/VIONDRI/VIONDRI/ToolbarButton.swift: [Errno 2] No such file or directory: '/Users/minhhuy/Desktop/VIONDRI/VIONDRI/ToolbarButton.swift'
+2025-08-10 11:45:02,869 - WARNING - Không thể hash file /Users/minhhuy/Desktop/VIONDRI/VIONDRI/User.swift: [Errno 2] No such file or directory: '/Users/minhhuy/Desktop/VIONDRI/VIONDRI/User.swift'
+2025-08-10 11:45:02,869 - WARNING - Không thể hash file /Users/minhhuy/Desktop/VIONDRI/VIONDRI/VinylDiscView.swift: [Errno 2] No such file or directory: '/Users/minhhuy/Desktop/VIONDRI/VIONDRI/VinylDiscView.swift'
+2025-08-10 11:45:02,870 - INFO - Initial scan complete. Tracked 66 files.

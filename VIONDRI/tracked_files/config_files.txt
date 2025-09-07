@@ -1,0 +1,74 @@
+# Consolidated CONFIG Files
+# Generated: 2025-08-10T11:45:02.826358
+# Total files: 3
+================================================================================
+
+# FILE: VIONDRI/Assets.xcassets/AccentColor.colorset/Contents.json
+------------------------------------------------------------
+{
+  "colors" : [
+    {
+      "idiom" : "universal"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}
+
+
+================================================================================
+
+# FILE: VIONDRI/Assets.xcassets/AppIcon.appiconset/Contents.json
+------------------------------------------------------------
+{
+  "images" : [
+    {
+      "idiom" : "universal",
+      "platform" : "ios",
+      "size" : "1024x1024"
+    },
+    {
+      "appearances" : [
+        {
+          "appearance" : "luminosity",
+          "value" : "dark"
+        }
+      ],
+      "idiom" : "universal",
+      "platform" : "ios",
+      "size" : "1024x1024"
+    },
+    {
+      "appearances" : [
+        {
+          "appearance" : "luminosity",
+          "value" : "tinted"
+        }
+      ],
+      "idiom" : "universal",
+      "platform" : "ios",
+      "size" : "1024x1024"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}
+
+
+================================================================================
+
+# FILE: VIONDRI/Assets.xcassets/Contents.json
+------------------------------------------------------------
+{
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}
+
+
+================================================================================
